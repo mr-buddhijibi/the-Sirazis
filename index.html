@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sirajis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c2b2a;
+    --parchment: #f4ecd8;
+    --parchment-dim: #ece0c4;
+    --lamp: #e0a638;
+    --lamp-soft: #f0c876;
+    --ember: #b5652c;
+    --line: rgba(28,43,42,0.14);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Source Sans 3', sans-serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(244,236,216,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .brand .flame {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--lamp);
+    box-shadow: 0 0 0 3px rgba(224,166,56,0.18), 0 0 14px 2px rgba(224,166,56,0.55);
+  }
+
+  .navlinks {
+    display: flex;
+    gap: 28px;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  .navlinks a { text-decoration: none; opacity: 0.75; transition: opacity 0.2s; }
+  .navlinks a:hover { opacity: 1; }
+
+  @media (max-width: 640px) {
+    .navlinks { display: none; }
+  }
+
+  /* Hero */
+  .hero {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 90px 24px 70px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero .eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    margin: 0 0 20px;
+    line-height: 1.05;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--ember);
+  }
+
+  .hero p {
+    max-width: 480px;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    opacity: 0.78;
+  }
+
+  .lamp-wrap {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 8px;
+  }
+
+  .lamp {
+    position: relative;
+    width: 3px;
+    height: 46px;
+    background: linear-gradient(to bottom, transparent, var(--ink) 40%);
+    opacity: 0.35;
+  }
+
+  .lamp::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--lamp-soft), var(--lamp) 60%, var(--ember) 100%);
+    box-shadow: 0 0 24px 6px rgba(224,166,56,0.55), 0 0 60px 18px rgba(224,166,56,0.22);
+    animation: flicker 4.2s ease-in-out infinite;
+  }
+
+  @keyframes flicker {
+    0%, 100% { box-shadow: 0 0 24px 6px rgba(224,166,56,0.55), 0 0 60px 18px rgba(224,166,56,0.22); }
+    50% { box-shadow: 0 0 30px 8px rgba(224,166,56,0.7), 0 0 70px 22px rgba(224,166,56,0.3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lamp::after { animation: none; }
+  }
+
+  /* Section labels */
+  .section-label {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 60px;
+    margin-bottom: 28px;
+  }
+
+  .section-label h2 { font-size: 1.5rem; margin: 0; }
+  .section-label .rule { flex: 1; height: 1px; background: var(--line); }
+  .section-label .count { font-size: 0.85rem; opacity: 0.5; }
+
+  /* Posts */
+  .posts {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: padding-left 0.25s ease;
+  }
+
+  .post:hover { padding-left: 6px; }
+
+  .post:last-child { border-bottom: 1px solid var(--line); }
+
+  .post .date {
+    font-size: 0.8rem;
+    opacity: 0.55;
+    padding-top: 4px;
+  }
+
+  .post .date span { display: block; }
+  .post .date .day { font-family: 'Fraunces', serif; font-size: 1.5rem; color: var(--ink); opacity: 1; line-height: 1; }
+
+  .post .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .post h3 {
+    font-size: 1.35rem;
+    margin: 0 0 8px;
+  }
+
+  .post p {
+    margin: 0;
+    font-size: 0.98rem;
+    opacity: 0.75;
+    max-width: 60ch;
+  }
+
+  @media (max-width: 640px) {
+    .post { grid-template-columns: 1fr; gap: 8px; }
+    .post .date { display: flex; gap: 8px; align-items: baseline; }
+  }
+
+  /* Family strip */
+  .family {
+    max-width: 960px;
+    margin: 70px auto 0;
+    padding: 44px 24px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+
+  .family .member .initial {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--parchment-dim);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+  }
+
+  .family .member .name { font-weight: 600; font-size: 0.95rem; }
+  .family .member .role { font-size: 0.8rem; opacity: 0.6; }
+
+  @media (max-width: 640px) {
+    .family { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Footer */
+  footer {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 50px 24px 60px;
+    text-align: center;
+  }
+
+  footer .flame-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  footer .flame-line .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--lamp);
+    box-shadow: 0 0 10px 2px rgba(224,166,56,0.5);
+  }
+
+  footer p { font-size: 0.85rem; opacity: 0.5; margin: 0; }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  a:focus-visible, .post:focus-visible {
+    outline: 2px solid var(--ember);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#" class="brand"><span class="flame"></span> The Sirajis</a>
+    <nav class="navlinks">
+      <a href="#stories">Stories</a>
+      <a href="#family">Family</a>
+      <a href="#">Archive</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">A house journal</div>
+  <h1>Small lights, kept<br><em>burning</em>.</h1>
+  <p>Siraj means lamp — so this is where we keep ours lit. Notes, meals, trips, and the ordinary days worth remembering, written by the Siraj household.</p>
+  <div class="lamp-wrap"><div class="lamp"></div></div>
+</section>
+
+<div class="section-label" id="stories">
+  <h2>Recent stories</h2>
+  <div class="rule"></div>
+  <div class="count">6 entries</div>
+</div>
+
+<div class="posts">
+
+  <a class="post reveal">
+    <div class="date"><span class="day">14</span><span>Jun</span></div>
+    <div>
+      <span class="tag">Kitchen</span>
+      <h3>The dal that took three tries to get right</h3>
+      <p>Ammi's recipe had no measurements, only "until it feels right." It took three Sundays and a lot of tasting to understand what that meant.</p>
+    </div>
+  </a>
+
+  <a class="post reveal">
+    <div class="date"><span class="day">02</span><span>Jun</span></div>
+    <div>
+      <span class="tag">Travel</span>
+      <h3>Four days in the hills, no plan at all</h3>
+      <p>We left without an itinerary for the first time. Turns out the best afternoon of the trip was one we didn't schedule.</p>
+    </div>
+  </a>
+
+  <a class="post reveal">
+    <div class="date"><span class="day">21</span><span>May</span></div>
+    <div>
+      <span class="tag">Milestones</span>
+      <h3>Zayn's first word wasn't what we expected</h3>
+      <p>Not "mama," not "baba" — it was the cat's name. A small, funny reminder of what actually holds his attention.</p>
+    </div>
+  </a>
+
+  <a class="post reveal">
+    <div class="date"><span class="day">09</span><span>May</span></div>
+    <div>
+      <span class="tag">House notes</span>
+      <h3>Repainting the front door, badly, together</h3>
+      <p>Nobody in this house is good at painting doors. We are, however, very good at laughing about it afterward.</p>
+    </div>
+  </a>
+
+  <a class="post reveal">
+    <div class="date"><span class="day">27</span><span>Apr</span></div>
+    <div>
+      <span class="tag">Reflections</span>
+      <h3>What Ramadan taught us this year, again</h3>
+      <p>Every year the lesson looks a little different. This year it was about slowing down at the table, not just at prayer.</p>
+    </div>
+  </a>
+
+  <a class="post reveal">
+    <div class="date"><span class="day">15</span><span>Apr</span></div>
+    <div>
+      <span class="tag">Kitchen</span>
+      <h3>A very unofficial ranking of our biryani attempts</h3>
+      <p>Five attempts, one clear winner, and a running family argument about whether the loser deserves a rematch.</p>
+    </div>
+  </a>
+
+</div>
+
+<div class="family" id="family">
+  <div class="member">
+    <div class="initial">R</div>
+    <div class="name">Rafiq</div>
+    <div class="role">Keeps the archive</div>
+  </div>
+  <div class="member">
+    <div class="initial">N</div>
+    <div class="name">Nadia</div>
+    <div class="role">Writes the kitchen notes</div>
+  </div>
+  <div class="member">
+    <div class="initial">Z</div>
+    <div class="name">Zayn</div>
+    <div class="role">Age 2, has opinions</div>
+  </div>
+  <div class="member">
+    <div class="initial">M</div>
+    <div class="name">Miffy</div>
+    <div class="role">The cat, first word inspiration</div>
+  </div>
+</div>
+
+<footer>
+  <div class="flame-line"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <p>The Sirajis &middot; kept lit since always</p>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
